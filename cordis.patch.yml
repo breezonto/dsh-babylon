@@ -1,0 +1,3 @@
+- insert:
+    - id: babylon
+      name: '@local/dsh-babylon'

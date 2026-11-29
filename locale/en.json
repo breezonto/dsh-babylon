@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Babylon 3D preview",
+    "description": "Adds a 3D model data view to Plaza. Renders model transforms with babylon.js, offers editor tools in Plaza's sidebar for position, rotation, and scale, and extracts the transform as LLM-readable corpora text. Persisted by Plaza across chat sessions."
+  }
+}
