@@ -161,7 +161,7 @@ window.__ModuleLoader__.load({
         let scene
         try {
           const BABYLON = load.BABYLON
-          engine = new BABYLON.Engine(hostRef.current, true)
+          engine = new BABYLON.Engine(hostRef.current, true, { preserveDrawingBuffer: true })
           scene = new BABYLON.Scene(engine)
           scene.clearColor = new BABYLON.Color4(0.09, 0.1, 0.13, 1)
 
