@@ -47,6 +47,9 @@ These facts cost a lot of investigation to establish and are easy to get wrong:
    editor })`. Both ids are `'babylon'`.
 7. **Static bundle client half** — only `require('react')`; everything else is
    `React.createElement` + theme tokens (`var(--dsw-alias-*)`).
+   Numeric px `font-size`/`line-height` use
+   `calc(<px> * var(--dsw-plaza-font-scale, 1))` so Plaza's Appearance → Font
+   size setting scales Babylon.
 8. **The canvas host must be a real `<canvas>`**, not a `<div>` — babylon.js's
    `Engine` calls `getContext('webgl2')` on it (`u._gl.getContextAttributes is
    not a function` otherwise).
