@@ -3,7 +3,7 @@
   "version": "1.0.1",
   "private": true,
   "type": "module",
-  "description": "3D model preview and inspection for dsh-plaza, rendered with babylon.js. Registers a data view and editor tools into Plaza and persists the model transform across chat sessions.",
+  "description": "3D model preview and inspection for dsh-plaza, rendered with babylon.js. Registers a data view and editor tools into Plaza and persists the model record across sessions.",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",

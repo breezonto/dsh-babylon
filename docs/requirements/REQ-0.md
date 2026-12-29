@@ -15,7 +15,7 @@
 | 4 | Import `.glb`/`.gltf` via the glTF loader, with a procedural-box fallback on empty/failed URL. | ✅ |
 | 5 | Auto-normalize imported models (fit + center on the ground) so tiny source models are visible. | ✅ |
 | 6 | Implement Plaza's abstract `transform → corpora` contract (`babylonTransform`). | ✅ |
-| 7 | Persist the record (name + model URL) across chat sessions via Plaza. | ✅ |
+| 7 | Persist the record (name + model URL) across sessions via Plaza. | ✅ |
 | 8 | Docs in `docs/` plus this `requirements/` folder. | ✅ |
 
 ## Non-functional requirements

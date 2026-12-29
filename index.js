@@ -3,7 +3,7 @@
  *
  * Registers a data provider with dsh-plaza. The provider implements the
  * abstract `transform(data) -> corpora` contract that dsh-plaza defines: it
- * turns the persisted 3D transform record into LLM-readable text. The actual
+ * turns the persisted 3D model record into LLM-readable text. The actual
  * rendering lives in the browser half.
  */
 
@@ -21,7 +21,7 @@ export function apply(ctx) {
   const dispose = ctx.plaza.registerProvider({
     id: 'babylon',
     label: '3D models',
-    description: 'Preview and inspect 3D model transforms rendered with babylon.js.',
+    description: 'Preview and inspect 3D models rendered with babylon.js.',
     transform: babylonTransform,
   })
   ctx.effect(() => dispose, 'babylon: plaza provider')

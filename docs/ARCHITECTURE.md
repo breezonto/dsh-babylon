@@ -82,7 +82,7 @@ BabylonCanvas mounts
 | `ctx.plaza.registerProvider` (Host) | Registers the `babylon` provider + `transform`. |
 | `ctx.plazaClient.register` (Client) | Registers the canvas + editor data view. |
 | `plaza.transform(id, record)` (Client) | Extract corpora via the Host `transform`. |
-| `plaza.get` / `plaza.put` (Client) | (via Plaza's `onChange`) persist the record. |
+| `onChange` (canvas/editor prop) | Persist record changes through Plaza. |
 
 ## Service `inject`
 

@@ -1,18 +1,21 @@
 # dsh-babylon
 
 A **dependent plugin of `dsh-plaza`** that adds a **3D models** data view to the
-Plaza panel. It renders a 3D model with [babylon.js](https://www.babylonjs.com)
-in the Plaza canvas, and provides an editor (in Plaza's right sidebar) to set
-the model **name** and **model URL** and to extract the record as **LLM-readable
-corpora**. The default model is the Khronos yellow rubber duck (`.glb`).
+Plaza surface. It renders a 3D model with
+[babylon.js](https://www.babylonjs.com) in the Plaza canvas, and provides a
+right-side editor panel to set the model **name** and **model URL** and to
+extract the record as **LLM-readable corpora**. The default model is the
+Khronos yellow rubber duck (`.glb`).
 
 ## Documentation
 
 - [`AGENTS.md`](AGENTS.md) — shared context for AI agents (read this first).
+- [`docs/TERMINOLOGY.md`](../dsh-plaza/docs/TERMINOLOGY.md) — shared vocabulary for Plaza and its dependent plugins.
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — components, model-loading flow, extension points.
 - [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) — install, debug loop, adding model types.
 - [`docs/requirements/REQ-0.md`](docs/requirements/REQ-0.md) — baseline requirements; add `REQ-N.md` files here to propose features.
 - [`docs/WIKI.md`](docs/WIKI.md) — FAQ, troubleshooting, glossary.
+- [`../SKILL.md`](../SKILL.md) — orchestration and installation guide for the Plaza plugin family.
 
 ## Features
 
@@ -25,11 +28,11 @@ corpora**. The default model is the Khronos yellow rubber duck (`.glb`).
 - **LLM-readable corpora** — "Extract corpora" turns the record into text via the
   abstract `transform` contract implemented on the Host side.
 - **Cross-session persistence** — the record (name + URL) is persisted by Plaza
-  and reloaded across chat sessions.
+  and reloaded across sessions.
 
 ## Requirements
 
-- DeepSeek Harness `^0.2.3-alpha.2`.
+- DeepSeek Harness `^0.3.0-rc.1`.
 - The `dsh-plaza` plugin (this plugin depends on it).
 - Browser internet access to load babylon.js and the model from their CDN/URLs.
 
@@ -46,8 +49,8 @@ this directory (`install_bundle`).
 
 ## Usage
 
-1. Click **Plaza** in the left sidebar.
-2. Click the **3D models** tab.
+1. From the chat browser tab, click **Open Plaza** beside **New Session**.
+2. Click **+** in the Plaza header and choose **3D models**.
 3. Orbit/zoom the model with the mouse.
 4. In the right editor, change the **Model URL** (or leave the duck), change the
    **Name**, and click **Extract corpora** to see the LLM-readable text.

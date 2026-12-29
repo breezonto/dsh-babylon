@@ -1,7 +1,9 @@
 # AGENTS.md
 
 > Shared context for AI agents and any base model working on this repository.
-> Read this first; the files in `docs/` hold the full details.
+> Read this first; the files in `docs/` hold the full details. Use the shared
+> vocabulary in
+> [`../dsh-plaza/docs/TERMINOLOGY.md`](../dsh-plaza/docs/TERMINOLOGY.md).
 
 ## What this is
 
@@ -68,6 +70,7 @@ These facts cost a lot of investigation to establish and are easy to get wrong:
 | `docs/DEVELOPMENT.md` | Setup, debug loop, adding another model type. |
 | `docs/requirements/REQ-0.md` | Baseline requirements; `REQ-N.md` files here are the change log / feature proposals. |
 | `docs/WIKI.md` | FAQ, troubleshooting, glossary. |
+| `../SKILL.md` | Orchestration and installation guide for the Plaza plugin family. |
 
 ## Extension cheatsheet
 

@@ -21,7 +21,7 @@ Anything the registered glTF loader handles — `.glb` and `.gltf`. Other format
 
 **Where is the data saved?**
 Plaza persists the record (name + model URL) in its storage unit
-(`$DSH_HOME/storages/plaza.json`, `records` table), so it survives chat sessions.
+(`$DSH_HOME/storages/plaza.json`, `records` table), so it survives sessions.
 
 **What does "Extract corpora" do?**
 It calls the Host `transform` contract (`babylonTransform`), returning
@@ -39,7 +39,7 @@ It calls the Host `transform` contract (`babylonTransform`), returning
 
 | Symptom | Likely cause / fix |
 |---|---|
-| 3D models tab missing | `dsh-babylon` or `dsh-plaza` not enabled, or the client half didn't reload. Re-enable both and hard-refresh. |
+| **3D models** is missing from Plaza's **+** menu | `dsh-babylon` or `dsh-plaza` not enabled, or the client half didn't reload. Re-enable both and hard-refresh. |
 | "Loading babylon.js…" forever | CDN unreachable. Check internet and the console. |
 | "Could not load the 3D engine" | The ESM import failed or WebGL is unavailable. Check the console error. |
 | "Model load failed" badge | Bad model URL, no CORS, or an unsupported format. Check the URL and console. |

@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- DeepSeek Harness `^0.2.3-alpha.2`.
+- DeepSeek Harness `^0.3.0-rc.1`.
 - The `dsh-plaza` plugin installed and enabled.
 - A running DSH profile with the Web GUI.
 - Browser internet access (babylon.js and the model are fetched from CDN/URLs).
@@ -32,7 +32,8 @@ rebuilds while the dev watcher runs).
 
 ## Manual test checklist
 
-1. Click **Plaza** → the **3D models** tab appears.
+1. From the chat browser tab, click **Open Plaza**, then click **+** in the
+   Plaza header and choose **3D models**.
 2. The yellow duck renders in the canvas (orbit/zoom with the mouse).
 3. Change the **Model URL** to a different `.glb` — the new model loads.
 4. Clear the **Model URL** — a blue box appears (fallback).
