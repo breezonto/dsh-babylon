@@ -13,7 +13,7 @@ Khronos yellow rubber duck (`.glb`).
 - [`docs/TERMINOLOGY.md`](../dsh-plaza/docs/TERMINOLOGY.md) — shared vocabulary for Plaza and its dependent plugins.
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — components, model-loading flow, extension points.
 - [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) — install, debug loop, adding model types.
-- [`docs/requirements/REQ-0.md`](docs/requirements/REQ-0.md) — baseline requirements; add `REQ-N.md` files here to propose features.
+- [`docs/requirements/REQ-0.md`](docs/requirements/REQ-0.md) — the current requirements, constraints, and roadmap.
 - [`docs/WIKI.md`](docs/WIKI.md) — FAQ, troubleshooting, glossary.
 - [`../SKILL.md`](../SKILL.md) — orchestration and installation guide for the Plaza plugin family.
 

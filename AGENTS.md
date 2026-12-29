@@ -69,7 +69,7 @@ These facts cost a lot of investigation to establish and are easy to get wrong:
 | `icon.svg` | Panel icon (a cube). |
 | `docs/ARCHITECTURE.md` | Components, model-loading flow, extension points. |
 | `docs/DEVELOPMENT.md` | Setup, debug loop, adding another model type. |
-| `docs/requirements/REQ-0.md` | Baseline requirements; `REQ-N.md` files here are the change log / feature proposals. |
+| `docs/requirements/REQ-0.md` | The sole current requirements, constraints, and roadmap record. |
 | `docs/WIKI.md` | FAQ, troubleshooting, glossary. |
 | `../SKILL.md` | Orchestration and installation guide for the Plaza plugin family. |
 
