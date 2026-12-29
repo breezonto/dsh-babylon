@@ -17,10 +17,13 @@
 
 ## Debug loop (fast iteration)
 
-1. Edit `client.js`, `index.js`, `package.json`, locale files, or the patch.
-2. Re-compose the plugin: `plugin_manager` `set_plugin`,
+1. Edit `src/client.js`, `src/client.model.js`, `index.js`, `package.json`,
+   locale files, or the patch.
+2. If only `src/client.model.js` changed, also touch `src/client.js` so the
+   entry rev bumps and the browser refetches the changed chunk.
+3. Re-compose the plugin: `plugin_manager` `set_plugin`,
    `target: 'include:babylon'`, `enabled: true`.
-3. Refresh the page, open **Plaza**, and watch the browser console
+4. Refresh the page, open **Plaza**, and watch the browser console
    (`F12 → Console`) for `dsh-babylon:` log/error lines:
    - `babylon loaded` → the CDN imports succeeded.
    - `engine ready` → the engine/scene created.
@@ -44,7 +47,7 @@ rebuilds while the dev watcher runs).
 
 ## Adding a model format (OBJ / STL)
 
-1. In `loadBabylon()` (client.js), import the extra loader and register it:
+1. In `loadBabylon()` (src/client.js), import the extra loader and register it:
 
    ```js
    const loaders = await import(LOADERS_URL)
@@ -61,7 +64,7 @@ rebuilds while the dev watcher runs).
 
 ## Changing the normalization
 
-Edit `fitModel(mesh)` in `client.js`. It is the only place that scales and
+Edit `fitModel(mesh)` in `src/client.model.js`. It is the only place that scales and
 positions an imported model:
 
 - `bounds = mesh.getHierarchyBoundingVectors()` → `{ min, max }`.
@@ -70,9 +73,13 @@ positions an imported model:
 
 ## Coding rules
 
-- The client half is a single `window.__ModuleLoader__.load` factory; keep
-  everything inside it. Only `require('react')` is allowed — babylon.js is
-  loaded via dynamic `import()` of CDN URLs, never `require`.
+- The entry and each package-local chunk are separate
+  `window.__ModuleLoader__.load` factories; keep each self-contained. Only
+  `require('react')` is allowed — babylon.js is loaded via dynamic `import()`
+  of CDN URLs, never `require`.
+- Pure model data helpers belong in `src/client.model.js`; the entry loads the
+  chunk with `require.async('./client.model.js')`. Touch `src/client.js` after
+  chunk-only changes.
 - Register resources inside `apply` via `ctx.effect(...)` and return disposers.
 - Build all markup with `React.createElement` (no JSX) and theme tokens
   (`var(--dsw-alias-*)`).

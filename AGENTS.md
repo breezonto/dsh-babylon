@@ -61,7 +61,8 @@ These facts cost a lot of investigation to establish and are easy to get wrong:
 | File | Purpose |
 |---|---|
 | `index.js` | Host half: registers the `babylon` provider + `babylonTransform` (corpora). |
-| `client.js` | Browser half: `BabylonCanvas` (3D view) + `BabylonEditor` (name/URL/corpora). |
+| `src/client.js` | Browser half: `BabylonCanvas` (3D view) + `BabylonEditor` (name/URL/corpora). |
+| `src/client.model.js` | Package-local chunk: pure model defaults, URL splitting, and post-import normalization. Loaded lazily by `src/client.js`. |
 | `cordis.patch.yml` | Loader patch that inserts the `babylon` row. |
 | `package.json` | Manifest (`dsh.bundle.patch` + `dsh.client` with `@local/dsh-plaza` in inject). |
 | `locale/*.json` | Display metadata (`meta.title` / `meta.description`). |
@@ -75,12 +76,15 @@ These facts cost a lot of investigation to establish and are easy to get wrong:
 ## Extension cheatsheet
 
 - **Change the default model:** edit `DUCK_URL` and `defaultRecord()` in
-  `client.js` (and the `transform` fallback text in `index.js` if desired).
+  `src/client.model.js` (and the `transform` fallback text in `index.js` if
+  desired).
 - **Add a model format:** add a loader import + `RegisterPlugin` call in
   `loadBabylon()` (e.g. OBJ/STL from `@babylonjs/loaders`), then extend the
   `modelUrl` branch in `BabylonCanvas`.
 - **Change normalization:** edit `fitModel()` — it is the only place that
   scales/positions an imported model.
-- **After any `client.js`/`package.json` change:** `plugin_manager` `set_plugin`
+- **After any `src/client.js`/`package.json` change:** `plugin_manager` `set_plugin`
   with `target: 'include:babylon'`, `enabled: true` to recompose; then refresh
   and open **Plaza**. Watch the browser console for `dsh-babylon:` log lines.
+- **After a `src/client.model.js`-only change:** also touch `src/client.js` so
+  the entry rev bumps and the browser refetches the changed chunk.

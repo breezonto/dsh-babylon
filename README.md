@@ -61,13 +61,14 @@ Two halves, mirroring Plaza's base/dependent split:
 
 - **Host half** (`index.js`) — `inject: ['plaza']`; registers the `babylon`
   provider with `babylonTransform(record)` (name + model URL → corpora text).
-- **Browser half** (`client.js`) — `inject: ['plazaClient']`; registers
+- **Browser half** (`src/client.js`) — `inject: ['plazaClient']`; registers
   `{ id: 'babylon', label: '3D models', canvas: BabylonCanvas, editor:
   BabylonEditor }`. `BabylonCanvas` loads babylon.js as ES modules, creates an
   engine/scene/camera/light/ground, and imports the model via
   `SceneLoader.ImportMeshAsync` (with a procedural-box fallback).
   `BabylonEditor` renders the Name/Model URL inputs and the Extract-corpora
-  button.
+  button. Pure model defaults/source parsing/fit logic is the lazy
+  `src/client.model.js` package-local chunk.
 
 ## Known limitations
 

@@ -4,14 +4,15 @@ window.__ModuleLoader__.load({
     const React = require('react')
     const h = React.createElement
 
+    // Package-local chunks are lazy and cache-busted by this entry's rev.
+    const chunkCache = new Map()
+    function loadChunk(name) {
+      if (!chunkCache.has(name)) chunkCache.set(name, require.async(`./client.${name}.js`))
+      return chunkCache.get(name)
+    }
+
     const CORE_URL = 'https://cdn.jsdelivr.net/npm/@babylonjs/core@7.54.3/+esm'
     const LOADERS_URL = 'https://cdn.jsdelivr.net/npm/@babylonjs/loaders@7.54.3/+esm'
-    // Khronos glTF sample model: the classic yellow rubber duck (binary glTF).
-    const DUCK_URL = 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/Duck/glTF-Binary/Duck.glb'
-
-    function defaultRecord() {
-      return { name: 'Duck', modelUrl: DUCK_URL }
-    }
 
     let babylonPromise = null
     function loadBabylon() {
@@ -62,23 +63,33 @@ window.__ModuleLoader__.load({
       .dsw-bbl-hint { font-size: calc(12px * var(--dsw-plaza-font-scale, 1)); color: var(--dsw-alias-label-secondary); margin-top: 8px; }
     `)
 
-    /** Normalize a loaded model so it fits ~2 units and sits on the ground at the origin. */
-    function fitModel(mesh) {
-      try {
-        const bounds = mesh.getHierarchyBoundingVectors()
-        if (bounds.min === undefined || bounds.max === undefined || bounds.min === null || bounds.max === null) return
-        const size = bounds.max.subtract(bounds.min)
-        const maxDim = Math.max(size.x, size.y, size.z)
-        const fit = maxDim > 0 ? 2 / maxDim : 1
-        const center = bounds.min.add(bounds.max).scale(0.5)
-        mesh.scaling.setAll(fit)
-        mesh.position.set(-center.x * fit, -bounds.min.y * fit, -center.z * fit)
-      } catch (error) {
-        console.warn('dsh-babylon: model fit failed', error)
+    let modelDomainPromise = null
+    function loadModelDomain() {
+      if (modelDomainPromise === null) {
+        modelDomainPromise = loadChunk('model').catch((error) => {
+          modelDomainPromise = null
+          chunkCache.delete('model')
+          throw error
+        })
       }
+      return modelDomainPromise
     }
 
-    function BabylonEditor({ record, status, onChange, plaza, providerId }) {
+    function useModelDomain() {
+      const [state, setState] = React.useState({ domain: null, error: null })
+      React.useEffect(() => {
+        let cancelled = false
+        loadModelDomain().then(
+          (domain) => { if (!cancelled) setState({ domain, error: null }) },
+          (error) => { if (!cancelled) setState({ domain: null, error }) },
+        )
+        return () => { cancelled = true }
+      }, [])
+      return state
+    }
+
+    function BabylonEditorLoaded({ record, status, onChange, plaza, providerId, modelDomain }) {
+      const { defaultRecord } = modelDomain
       const data = record ?? defaultRecord()
       const [corpora, setCorpora] = React.useState(null)
       const [busy, setBusy] = React.useState(false)
@@ -129,7 +140,8 @@ window.__ModuleLoader__.load({
       )
     }
 
-    function BabylonCanvas({ record, status, onChange, plaza, providerId }) {
+    function BabylonCanvasLoaded({ record, status, onChange, plaza, providerId, modelDomain }) {
+      const { defaultRecord, fitModel, modelSourceParts } = modelDomain
       const hostRef = React.useRef(null)
       const [load, setLoad] = React.useState({ state: 'loading' })
       const [model, setModel] = React.useState({ state: 'idle' })
@@ -216,10 +228,8 @@ window.__ModuleLoader__.load({
           let failed = false
           if (modelUrl !== '') {
             try {
-              const slash = modelUrl.lastIndexOf('/')
-              const base = slash >= 0 ? modelUrl.slice(0, slash + 1) : ''
-              const file = slash >= 0 ? modelUrl.slice(slash + 1) : modelUrl
-              const result = await BABYLON.SceneLoader.ImportMeshAsync('', base, file, scene)
+              const source = modelSourceParts(modelUrl)
+              const result = await BABYLON.SceneLoader.ImportMeshAsync('', source.base, source.file, scene)
               root = result.meshes[0] ?? null
               if (root !== null) fitModel(root)
               console.log('dsh-babylon: model imported', root !== null)
@@ -272,6 +282,30 @@ window.__ModuleLoader__.load({
             : null,
       )
     }
+
+    /**
+     * Keep the view usable while the pure model chunk arrives. Both registered
+     * components share the cached model-domain module.
+     */
+    function withModelDomain(Component, label) {
+      function ModelDomainView(props) {
+        const { domain, error } = useModelDomain()
+        React.useEffect(() => {
+          if (error !== null) console.error(`dsh-babylon: ${label} failed to load`, error)
+        }, [error])
+        if (domain === null) {
+          const message = error === null
+            ? 'Loading 3D models…'
+            : `${label} failed to load: ${error instanceof Error ? error.message : String(error)}`
+          return h(React.Fragment, null, styles, h('div', { className: 'dsw-bbl-state' }, message))
+        }
+        return h(Component, { ...props, modelDomain: domain })
+      }
+      return ModelDomainView
+    }
+
+    const BabylonCanvas = withModelDomain(BabylonCanvasLoaded, '3D models canvas')
+    const BabylonEditor = withModelDomain(BabylonEditorLoaded, '3D models editor')
 
     return {
       inject: ['plazaClient'],

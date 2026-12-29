@@ -6,11 +6,11 @@
   "description": "3D model preview and inspection for dsh-plaza, rendered with babylon.js. Registers a data view and editor tools into Plaza and persists the model record across sessions.",
   "exports": {
     ".": "./index.js",
-    "./client": "./client.js",
+    "./client": "./src/client.js",
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg"
   },
-  "files": ["index.js", "client.js", "cordis.patch.yml", "locale/*.json", "icon.svg"],
+  "files": ["index.js", "src/client.js", "src/client.model.js", "cordis.patch.yml", "locale/*.json", "icon.svg", "docs"],
   "engines": {
     "dsh": "^0.3.0-rc.1"
   },

@@ -6,7 +6,7 @@ dsh-babylon is a **dependent bundle** of `dsh-plaza`. It has no panels of its
 own; it contributes to Plaza on both sides.
 
 ```
-browser (client.js)                              Host process
+browser (src/client.js)                              Host process
 ┌────────────────────────────────────┐            ┌──────────────────────────────────┐
 │ plazaClient.register({             │            │ plaza.registerProvider({          │
 │   id: 'babylon',                   │            │   id: 'babylon',                  │
@@ -37,7 +37,11 @@ browser (client.js)                              Host process
    `ctx.plaza.registerProvider({ id, label, description, transform })` and keeps
    the disposer in a `ctx.effect`.
 
-### Browser half — `client.js`
+### Browser half — `src/client.js`
+
+The pure model helpers live in the package-local `src/client.model.js` chunk;
+the entry loads it with `require.async` and shares it between the canvas and
+editor wrappers.
 
 3. **`loadBabylon()`** — dynamic `import()` of
    `@babylonjs/core@7.54.3/+esm` and `@babylonjs/loaders@7.54.3/+esm`, then
@@ -87,11 +91,12 @@ BabylonCanvas mounts
 ## Service `inject`
 
 - Host `index.js`: `['plaza']`.
-- Client `client.js`: `['plazaClient']`.
+- Client `src/client.js`: `['plazaClient']`.
 
 ## Extension points
 
-- **New default model:** change `DUCK_URL` + `defaultRecord()`.
+- **New default model:** change `DUCK_URL` + `defaultRecord()` in
+  `src/client.model.js`.
 - **New model format (OBJ/STL/…):** add a loader + `RegisterPlugin` in
   `loadBabylon()`, then handle the extension in the `modelUrl` branch.
 - **New transform output:** edit `babylonTransform` in `index.js`.
