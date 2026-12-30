@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-babylon",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "type": "module",
   "description": "3D model preview and inspection for dsh-plaza, rendered with babylon.js. Registers a data view and editor tools into Plaza and persists the model record across sessions.",
@@ -12,7 +12,7 @@
   },
   "files": ["index.js", "src/client.js", "src/client.model.js", "cordis.patch.yml", "locale/*.json", "icon.svg", "docs"],
   "engines": {
-    "dsh": "^0.3.0-rc.1"
+    "dsh": "^0.4.1-alpha.1"
   },
   "dsh": {
     "bundle": { "patch": "./cordis.patch.yml" },

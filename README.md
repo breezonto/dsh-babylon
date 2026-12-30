@@ -32,7 +32,7 @@ Khronos yellow rubber duck (`.glb`).
 
 ## Requirements
 
-- DeepSeek Harness `^0.3.0-rc.1`.
+- DeepSeek Harness `^0.4.1-alpha.1`.
 - The `dsh-plaza` plugin (this plugin depends on it).
 - Browser internet access to load babylon.js and the model from their CDN/URLs.
 
